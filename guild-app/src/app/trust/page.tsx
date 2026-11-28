@@ -222,7 +222,7 @@ const BACKING_PLAN: {
       { href: REPRO_BUILD_GUIDE_URL, label: "docs/AUDITOR-GUIDE.md §5, Reproducible build" },
       { href: REPRO_BUILD_RUN_URL, label: "CI run 46105575492 (2026-11-28)" },
     ],
-    proves: "The two live packages are byte-for-byte builds of the published source. Not that the source is correct: that is what the tests, the audits and the auditor's guide checks are for.",
+    proves: "The two live packages are byte-for-byte builds of the published source. Not that the source is correct: that is what the tests and the auditor's guide checks are for.",
   },
   {
     item: "Bug bounty through our own escrow",
