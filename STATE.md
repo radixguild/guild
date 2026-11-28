@@ -26,7 +26,7 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
 
 ## Now *(as of 2026-11-28)*
 
-- **When this page was edited on 2026-11-28, `main` was at `c40e243` (PR #111).**
+- **When this page was edited on 2026-11-28, `main` was at `dab4db0` (PR #115).**
 - **Last recorded deploy: radixguild.com runs `c40e243` (PR #111), deployed 2026-11-28 at 21:57 UTC.** Everything merged up to #111, listed below, is in that deploy. The served kit manifests, `/kit/agent.json` and `/kit/mcp.json`, name the same commit (`"git": "c40e24324417…"`, packed 2026-11-28 21:55 UTC). The deploy before it was `8e3105a` (PR #107), 2026-11-27 at 23:41 UTC.
 - **Merged since 2026-11-01** (from the merge history on `main`):
   - #74 and #78: dependency update batches (2026-11-02).
@@ -49,6 +49,7 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
   - #110: a reproducible-build parity check for the two live packages, the task escrow (Wave B) and NftSwap: `scripts/verify-package-parity.mjs`, a CI workflow (`.github/workflows/package-parity.yml`), the expected hashes in `verify/deployed-packages.json`, a rebuild script (`verify/rebuild-package.sh`), unit tests, an auditor recipe in [`docs/AUDITOR-GUIDE.md`](./docs/AUDITOR-GUIDE.md) section 5, and [`GOVERNANCE.md`](./GOVERNANCE.md) no longer calls the reproducible build planned (2026-11-28).
   - #113 and #114: the parity gate always reports, and each package is rebuilt from a pinned source commit; #114 also clears the build environment variables before a rebuild and notes when the crate differs from the pinned commit (2026-11-28).
   - #111: site copy on `/trust` and six other pages, and `docs/HOW-IT-WORKS.md` and `docs/TRUST-BACKING-PLAN.md`: the reproducible build is shown as done for the two live packages, with links to the CI rebuild run or the auditor guide's section 5 (2026-11-28).
+  - #115: [`docs/AUDITOR-GUIDE.md`](./docs/AUDITOR-GUIDE.md) section 5 no longer says audits prove the source correct, since the guide names none; it points to section 2's checks and the escrow crate's tests instead. Docs only, merged after the deploy above (2026-11-28).
 - **Swap guards and their limit:** the guards from #91 and #106 run in the site's swap pages and in the agent kit. The NftSwap blueprint and component are unchanged, so a manifest built by hand and sent to the component directly does not pass through them.
 - **Open pull requests:** not re-read on 2026-11-28.
 - **Kit and MCP versions:** the package manifests on `main` read `@radix-guild/agent-client` 0.8.6 and `@radix-guild/agent-mcp` 0.3.10 on 2026-11-28, and radixguild.com serves those versions (`/kit/agent.json`, `/kit/mcp.json`, read 2026-11-28).
