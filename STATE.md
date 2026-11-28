@@ -26,8 +26,8 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
 
 ## Now *(as of 2026-11-28)*
 
-- **When this page was edited on 2026-11-28, `main` was at `940b339` (PR #108).**
-- **Last recorded deploy: radixguild.com runs `8e3105a` (PR #107), deployed 2026-11-27 at 23:41 UTC.** Everything merged up to #107, listed below, is in that deploy. The served kit manifests, `/kit/agent.json` and `/kit/mcp.json`, name the same commit (`"git": "8e3105ad0981…"`, packed 2026-11-27 23:39 UTC).
+- **When this page was edited on 2026-11-28, `main` was at `dab4db0` (PR #115).**
+- **Last recorded deploy: radixguild.com runs `c40e243` (PR #111), deployed 2026-11-28 at 21:57 UTC.** Everything merged up to #111, listed below, is in that deploy. The served kit manifests, `/kit/agent.json` and `/kit/mcp.json`, name the same commit (`"git": "c40e24324417…"`, packed 2026-11-28 21:55 UTC). The deploy before it was `8e3105a` (PR #107), 2026-11-27 at 23:41 UTC.
 - **Merged since 2026-11-01** (from the merge history on `main`):
   - #74 and #78: dependency update batches (2026-11-02).
   - #79: trust docs. The swap recipe now names the receipt resource and says what a listing, a fill and a payout look like on the ledger (2026-11-07).
@@ -43,7 +43,13 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
   - #105: an "Accepted risks" section in [`SECURITY.md`](./SECURITY.md), with the maintainer's signed acceptances (2026-11-27).
   - #106: more swap guards in the app's swap pages and in the agent kit. Listing and filling now also need the NFT's issuer to be unable to freeze it or change its withdraw and deposit rules; an ask token whose issuer holds those powers is refused; a token named like a common token at another address is blocked; and the Guild's own receipts cannot be listed or asked for (2026-11-27; `guild-app/src/lib/nft-swap.ts`, `packages/agent-client/src/swap.ts`).
   - #107: the agent kit version moves to 0.8.6, because #106 changed the kit's code (2026-11-27).
-  - #108: `docs/ENVIRONMENT.md`, `docs/DEPLOY.md`, `README.md`, `docs/README.md` and this page. Docs only, so the deploy above is unchanged (2026-11-28).
+  - #108: `docs/ENVIRONMENT.md`, `docs/DEPLOY.md`, `README.md`, `docs/README.md` and this page. Docs only (2026-11-28).
+  - #109: the Trust page's known issues and this page's Disclosures match [`SECURITY.md`](./SECURITY.md) (F-005, F-008 and the accepted risks); comment-only edits in two CI workflows (2026-11-28).
+  - #112: a CI comment in `.github/workflows/test.yml` (2026-11-28).
+  - #110: a reproducible-build parity check for the two live packages, the task escrow (Wave B) and NftSwap: `scripts/verify-package-parity.mjs`, a CI workflow (`.github/workflows/package-parity.yml`), the expected hashes in `verify/deployed-packages.json`, a rebuild script (`verify/rebuild-package.sh`), unit tests, an auditor recipe in [`docs/AUDITOR-GUIDE.md`](./docs/AUDITOR-GUIDE.md) section 5, and [`GOVERNANCE.md`](./GOVERNANCE.md) no longer calls the reproducible build planned (2026-11-28).
+  - #113 and #114: the parity gate always reports, and each package is rebuilt from a pinned source commit; #114 also clears the build environment variables before a rebuild and notes when the crate differs from the pinned commit (2026-11-28).
+  - #111: site copy on `/trust` and six other pages, and `docs/HOW-IT-WORKS.md` and `docs/TRUST-BACKING-PLAN.md`: the reproducible build is shown as done for the two live packages, with links to the CI rebuild run or the auditor guide's section 5 (2026-11-28).
+  - #115: [`docs/AUDITOR-GUIDE.md`](./docs/AUDITOR-GUIDE.md) section 5 no longer points to audits for checking that the source is correct, since the guide names none; it points to section 2's checks, reading the source and the escrow crate's tests instead. Docs only, merged after the deploy above (2026-11-28).
 - **Swap guards and their limit:** the guards from #91 and #106 run in the site's swap pages and in the agent kit. The NftSwap blueprint and component are unchanged, so a manifest built by hand and sent to the component directly does not pass through them.
 - **Open pull requests:** not re-read on 2026-11-28.
 - **Kit and MCP versions:** the package manifests on `main` read `@radix-guild/agent-client` 0.8.6 and `@radix-guild/agent-mcp` 0.3.10 on 2026-11-28, and radixguild.com serves those versions (`/kit/agent.json`, `/kit/mcp.json`, read 2026-11-28).
@@ -57,7 +63,7 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
 | Dispute window | 7 days: the owner's transaction `txid_rdx1093cs27djfw5prrj3pl6asgj5c5xmwaweutm6lz6tmg64xwcqals89g3jd` (state version 562385459, 2026-10-11) moved `dispute_auto_resolve_secs` from 259200 to 604800 and nothing else. Each dispute keeps the window in force when it was raised. The review window is unchanged at 72 hours |
 | Agent kit | `@radix-guild/agent-client` 0.8.6, served as a tarball (`/kit/agent.tgz`, versioned `/kit/agent-0.8.6.tgz`); its sha256 is printed on `/agents`. Not on npm |
 | MCP server | `@radix-guild/agent-mcp` 0.3.10, read-only, served as a tarball (`/kit/mcp.tgz`, versioned `/kit/mcp-0.3.10.tgz`) with its sha256 beside it. Not on npm |
-| Dashboard and bot | radixguild.com, running `8e3105a` (PR #107), deployed 2026-11-27 23:41 UTC. (Earlier: deployed 2026-10-11, then a later deploy carried the 2026-10-12 trust-page fix; later deploys followed, and this row was last replaced 2026-11-28.) [@radix_guild_bot](https://t.me/radix_guild_bot), run from `bot/` since 2026-09-30 |
+| Dashboard and bot | radixguild.com, running `c40e243` (PR #111), deployed 2026-11-28 21:57 UTC. (Earlier: deployed 2026-10-11, then a later deploy carried the 2026-10-12 trust-page fix; later deploys followed, the last of them `8e3105a` (PR #107) on 2026-11-27, and this row was last replaced 2026-11-28.) [@radix_guild_bot](https://t.me/radix_guild_bot), run from `bot/` since 2026-09-30 |
 
 The superseded twins (agent 0.8.2 and 0.8.1, MCP 0.3.6 and 0.3.5) stay served so pinned
 configurations keep resolving. They get no fixes, and 0.8.1 still describes the dispute window
