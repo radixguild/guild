@@ -1,4 +1,6 @@
 <!-- status: live
+     verified: 2026-11-29 ("Every promise is checkable" bullet ONLY: reproducible-build line
+     re-checked against AUDITOR-GUIDE §5, verify/deployed-packages.json and run 46105575492.)
      verified: 2026-10-14 ("Why trust it", its first bullet ONLY: re-synced with the live
      /guide wording and lib.rs's owner and arbiter methods. Nothing else re-checked this pass.)
      verified: 2026-10-11 (step 6 ONLY: the minimum-trust-tier claim, against

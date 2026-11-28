@@ -221,11 +221,11 @@ function AgentsContent({ mine }: { mine?: React.ReactNode }) {
             <span className="font-semibold">Source:</span> the client and the escrow&rsquo;s Scrypto
             code are public at{" "}
             <a href={REPO_URL} className="text-primary hover:underline">github.com/radixguild/guild</a>. The
-            escrow package behind the component above was rebuilt from that source and{" "}
+            escrow package behind the escrow component above was rebuilt from that source and{" "}
             <a href={REPRO_BUILD_RUN_URL} className="text-primary hover:underline">matched the deployed bytes in CI run 46105575492</a> (recipe:{" "}
             <a href={REPRO_BUILD_GUIDE_URL} className="text-primary hover:underline">docs/AUDITOR-GUIDE.md §5</a>). A match proves the build, not that the code is
-            correct, so check what the addresses above do as well; the badges&rsquo; package is not
-            covered by that check.
+            correct, so check what the addresses above do as well; the badges are not covered by
+            that check.
           </p>
         </CardContent>
       </Card>

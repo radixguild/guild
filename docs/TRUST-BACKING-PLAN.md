@@ -1,4 +1,6 @@
 <!-- status: live
+     verified: 2026-11-29 (status-board row 1 ONLY: its reproducible-build cell, against
+     AUDITOR-GUIDE §5, verify/deployed-packages.json and run 46105575492.)
      verified: 2026-10-02 (SCOPED: status-board rows 1, 2 and 4, Step 2's scope line and Step 4's
      heading and offer line ONLY, against the live /trust and /bug-bounty pages and this
      repository's tree. Nothing else re-checked this pass.)

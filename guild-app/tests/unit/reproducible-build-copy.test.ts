@@ -31,8 +31,8 @@ describe("reproducible-build copy (C2)", () => {
   for (const p of PAGES) {
     it(`${p}: no "still planned", and every "matched" sits beside the run link`, () => {
       const src = read(p)
-      expect(src).not.toMatch(/reproducible[- ]build[^"`<]{0,120}(still )?planned/i)
-      expect(src).not.toMatch(/Until a reproducible build/)
+      // [-\s]+ so a line break inside JSX or markdown does not hide it (review S2 on #111).
+      expect(src).not.toMatch(/reproducible[-\s]+build[^"`<]{0,160}planned|until a reproducible[-\s]+build/i)
       const matches = [...src.matchAll(/matched the deployed bytes/g)]
       expect(matches.length, "the page states the match").toBeGreaterThan(0)
       for (const m of matches) {
@@ -42,10 +42,14 @@ describe("reproducible-build copy (C2)", () => {
     })
   }
 
+  it("the trust page's reproducible-build row says Done (the e2e test checks it rendered)", () => {
+    expect(read("src/app/trust/page.tsx")).toMatch(/item: "Reproducible-build verification",[\s\S]{0,400}status: "Done"/)
+  })
+
   for (const p of DOCS) {
     it(`${p}: no "planned" for the reproducible build, and it links the guide's §5`, () => {
       const src = read(p)
-      expect(src).not.toMatch(/reproducible[- ]build[^|\n]{0,120}planned/i)
+      expect(src).not.toMatch(/reproducible[-\s]+build[^|]{0,160}planned/i)
       expect(src).toContain("AUDITOR-GUIDE.md#reproducible-build-check-it-yourself")
     })
   }

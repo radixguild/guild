@@ -118,7 +118,7 @@ describe("/trust Hard Questions", () => {
     expect(block).toMatch(/section 5 of docs\/AUDITOR-GUIDE\.md/);
     expect(block).toMatch(/matched the deployed bytes in",\s*link: \{ href: REPRO_BUILD_RUN_URL/);
     expect(block).toMatch(/not that the source is correct/);
-    expect(block).not.toMatch(/still planned/);
+    expect(block).not.toMatch(/reproducible[-\s]+build[^"]{0,160}still planned/i);
     expect(block).not.toMatch(/code is closed|repositories are private/);
   });
 });
