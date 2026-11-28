@@ -70,7 +70,7 @@ Refunded (terminal)
 | `submit_task` | worker | claim-receipt **burn** (one-shot) + evidence hash committed | pins `review_deadline` = submission + `review_window_secs` |
 | `approve_and_release` | poster | task-receipt Proof (not burned — a persistent entitlement key under PULL) | credits reward + bond to the worker, insurance to the poster |
 | `release_after_review_timeout` | **anyone** | PUBLIC | Submitted only, after `review_deadline` (72h deployed); credits exactly what `approve_and_release` credits; races `raise_dispute` first-to-commit |
-| `raise_dispute` | poster or worker | receipt/badge Proof + evidence hash | — |
+| `raise_dispute` | poster or worker | receipt/badge Proof + optional evidence hash (`Option<Hash>`) | — |
 | `resolve_dispute` | arbiter | arbiter badge | ruling: PayWorker / RefundPoster / Split |
 | `auto_resolve_dispute` | **anyone** | PUBLIC | after the dispute window pinned at `raise_dispute` (7 days on the live component since the 2026-10-11 owner change; 72h before) |
 | `withdraw_worker` / `withdraw_poster` | the pinned party | badge / task-receipt Proof | deposit both lanes into the account pinned at claim / create |
@@ -357,5 +357,26 @@ superseded escrow packages are not covered.
   arbiter manifest builder exists and is byte-correct but has no UI, no route, and no
   runbook). That is a policy gap, not a fund-drain, and it is not mitigated by this flag
   being off — it is merely not offered through our own UI.
+- **Stale comments in the live packages' source (F-010).** The v1 crate
+  `escrow/scrypto/guild-marketplace-escrow/` is kept byte for byte as it is at its pinned
+  `source_commit`, the published source of both live packages (§5, "Reproducible build"), so
+  four wrong comments in its `src/lib.rs` are left in place rather than edited. None changes
+  what the code does. What each method really does:
+  - `submit_task` says it "Returns claim_bond to caller". It returns nothing; the bond stays in
+    its vault until a settlement path credits it. (Its "Burns claim_receipt" is true.)
+  - `approve_and_release` says it "Burns the poster receipt" and "Returns (reward_for_worker,
+    insurance_for_poster)". It takes a Proof, burns nothing and returns nothing: it credits the
+    reward and the claim bond to the worker's entitlement and the insurance to the poster's. The
+    PULL paragraph under those lines says so.
+  - `auto_resolve_dispute` says "Worker + poster buckets are returned to the caller". It credits
+    both shares to the parties' entitlements and returns nothing; the PULL paragraph under it
+    says so.
+  - The comment above the owner setters says they are pure config writes, "which is what keeps
+    them out of the audit's hot path". In this source `set_expire_grace_secs` has no bound and
+    `expire_claim` reads the grace live, so a change reaches claims already in flight (F-003),
+    and `set_dispute_auto_resolve_secs` checks only `> 0` before the value is cast `as i64`
+    (F-002).
+
+  The v2 source (`escrow/scrypto/guild-marketplace-escrow-v2/`, not deployed) corrects all four.
 - This is experimental software on mainnet. The honest-gaps register above is live, not
   historical.

@@ -2054,7 +2054,10 @@ mod guild_marketplace_escrow {
         }
 
         /// Submit work for a claimed task. Burns claim_receipt (bucket-burn
-        /// auth). Returns claim_bond to caller.
+        /// auth). Returns nothing and moves no money: the claim bond stays in
+        /// its vault until a settlement path credits it (see below).
+        /// v2 comment fix: v1's doc here said "Returns claim_bond to caller",
+        /// which was the pre-PULL behaviour.
         pub fn submit_task(
             &mut self,
             task_id: u64,
@@ -2170,9 +2173,12 @@ mod guild_marketplace_escrow {
             });
         }
 
-        /// Poster approves submitted work + releases reward to worker, insurance
-        /// back to poster. Burns the poster receipt (bucket-burn auth).
-        /// Returns (reward_for_worker, insurance_for_poster).
+        /// Poster approves submitted work: credits the reward and the claim
+        /// bond to the worker's entitlement and the insurance back to the
+        /// poster's.
+        /// v2 comment fix: v1's doc here also said "Burns the poster receipt"
+        /// and "Returns (reward_for_worker, insurance_for_poster)", which was
+        /// the pre-PULL behaviour; the PULL paragraph below is the true one.
         /// PULL: takes a Proof, returns nothing. The reward is credited to the
         /// WORKER and the insurance back to the POSTER; both are collected later
         /// via `withdraw_*`. Previously this returned `(reward, insurance)` to

@@ -147,11 +147,14 @@ This section is the one place the project's limits are stated in full. The READM
   [`SECURITY.md`](./SECURITY.md#accepted-risks): whoever holds a listing receipt can cancel that
   listing to themselves on the live swap, because the receipt is the seller's key. It reopens on a
   receipt-theft report or a v2 deploy.
-- **Risks accepted in writing (signed 2026-11-27).** [`SECURITY.md`](./SECURITY.md#accepted-risks)
+- **Risks accepted in writing (signed 2026-11-27 and 2026-11-29).** [`SECURITY.md`](./SECURITY.md#accepted-risks)
   lists the risks the maintainer has accepted instead of fixing them now, each with its reason and
-  the condition that reopens it: F-008 (above); a poster can collect the expiry bounty on their own
+  the condition that reopens it: F-005 and F-008 (above); a poster can collect the expiry bounty on their own
   task (small and self-directed); the reward-token whitelist checks divisibility only (only reviewed
-  tokens are whitelisted); the dashboard's Content-Security-Policy allows `unsafe-inline` and
+  tokens are whitelisted); the owner-only max-arbiter-fee setter on the live escrow allows up to
+  100% while setup caps it at 50% (only the owner badge can call it, and every change emits a
+  public event); a seller can extend their own NftSwap listing past the 30-day horizon (only the
+  receipt holder can extend it); the dashboard's Content-Security-Policy allows `unsafe-inline` and
   `unsafe-eval` (no user-controlled HTML sink exists); and a low-severity `elliptic` alert in the
   dashboard's dependencies (no fixed version exists, and the app never signs with secp256k1). The
   live contracts are unchanged; these risks are accepted as they stand.
