@@ -360,8 +360,8 @@ superseded escrow packages are not covered.
 - **Stale comments in the live packages' source (F-010).** The v1 crate
   `escrow/scrypto/guild-marketplace-escrow/` is kept byte for byte as it is at its pinned
   `source_commit`, the published source of both live packages (§5, "Reproducible build"), so
-  four wrong comments in its `src/lib.rs` are left in place rather than edited. None changes
-  what the code does. What each method really does:
+  these wrong comments in its `src/lib.rs` are left in place rather than edited. None changes
+  what the code does. What the code really does:
   - `submit_task` says it "Returns claim_bond to caller". It returns nothing; the bond stays in
     its vault until a settlement path credits it. (Its "Burns claim_receipt" is true.)
   - `approve_and_release` says it "Burns the poster receipt" and "Returns (reward_for_worker,
@@ -375,8 +375,13 @@ superseded escrow packages are not covered.
     them out of the audit's hot path". In this source `set_expire_grace_secs` has no bound and
     `expire_claim` reads the grace live, so a change reaches claims already in flight (F-003),
     and `set_dispute_auto_resolve_secs` checks only `> 0` before the value is cast `as i64`
-    (F-002).
+    (F-002). The same comment says every setter re-applies the validation `instantiate`
+    applies; `set_max_arbiter_fee_pct` allows up to 1.0 where `instantiate` caps 0.5 (L-2), and
+    `set_expire_grace_secs` has no check where `instantiate` caps 24 hours.
+  - Inside `auto_resolve_dispute`, a comment says "The ruling governs the REWARD only". The
+    worker's claim bond is split by the same ruling (F-004; see the dispute bullet above).
 
-  The v2 source (`escrow/scrypto/guild-marketplace-escrow-v2/`, not deployed) corrects all four.
+  The v2 source (`escrow/scrypto/guild-marketplace-escrow-v2/`, not deployed) corrects all of
+  them.
 - This is experimental software on mainnet. The honest-gaps register above is live, not
   historical.
