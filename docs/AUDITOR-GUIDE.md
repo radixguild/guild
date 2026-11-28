@@ -1,4 +1,7 @@
 <!-- status: live
+     verified: 2026-11-29 (the last paragraph of §5's "Reproducible build" subsection ONLY: "the tests and
+     audits are for" replaced, since no audit is named anywhere in this guide; the two test files were
+     checked to exist on main `c40e243`. Same fix as #111's M1 on the site copy. Nothing else re-read.)
      verified: 2026-11-28, second pass ("Reproducible build" subsection ONLY: rebuilds now read the
      crate at each package's pinned source_commit, and the CI paragraph describes the
      `package parity gate` check. Both packages rebuilt byte-identical from source_commit
@@ -306,7 +309,8 @@ blueprint definitions) is recorded in the expected-hash file for reference, not 
 | `package_rdx1p53j5yst59jhgc8ljap7266sd0nxgm2lndp2z6a4ddsprkn7e9ssmv` | the live NftSwap component | **matches**: rebuilt byte for byte (447,882 bytes, sha256 `81ec78e4…`) in [run 46105575492](https://github.com/radixguild/guild/actions/runs/46105575492), 2026-11-28; matched again with enforcement on in [run 46106731434](https://github.com/radixguild/guild/actions/runs/46106731434), and from the pinned `source_commit` in [run 46126843153](https://github.com/radixguild/guild/actions/runs/46126843153) |
 
 A match proves the deployed code is that build of that source, byte for byte. It does not
-prove the source is correct; that is what §2's checks, the tests and audits are for. Earlier,
+prove the source is correct; for that, use §2's checks, read the source and run its tests
+(`tests/lib.rs`, `tests/nft_swap.rs` in the escrow crate). Earlier,
 superseded escrow packages are not covered.
 
 ## 6. Known limits — read before relying
