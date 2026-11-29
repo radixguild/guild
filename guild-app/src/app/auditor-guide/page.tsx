@@ -29,7 +29,7 @@ const TRANSITIONS = [
   { method: "submit_task", caller: "worker", auth: "claim-receipt burn (one-shot) + evidence hash committed", gate: "—" },
   { method: "approve_and_release", caller: "poster", auth: "task-receipt Proof (resource + local-id match). NOT burned: under pull the task receipt is a PERSISTENT entitlement key, retired separately via burn_task_receipt once both lanes are zero", gate: "credits per-party entitlements inside the component; moves nothing to the caller" },
   { method: "release_after_review_timeout", caller: "anyone", auth: "PUBLIC", gate: "Submitted only, once review_deadline (submitted_at + review_window_secs, pinned at submit; 72h deployed) has passed; credits exactly what approve_and_release credits. Races raise_dispute first-to-commit" },
-  { method: "raise_dispute", caller: "poster or worker", auth: "receipt/badge Proof + evidence hash", gate: "—" },
+  { method: "raise_dispute", caller: "poster or worker", auth: "receipt/badge Proof + optional evidence hash", gate: "—" },
   { method: "resolve_dispute", caller: "arbiter", auth: "arbiter badge", gate: "ruling: PayWorker / RefundPoster / Split" },
   { method: "auto_resolve_dispute", caller: "anyone", auth: "PUBLIC", gate: "after the dispute window pinned at raise_dispute (7 days on the live component since the 2026-10-11 owner change; 72h before it)" },
   { method: "withdraw_worker", caller: "worker", auth: "worker (or agent) badge Proof — asserts the badge is the SAME non-fungible local id that claimed the task", gate: "deposits BOTH lanes (reward + bond) into task.worker_account, PINNED AT CLAIM — the caller cannot name the destination" },

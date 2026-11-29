@@ -75,6 +75,18 @@ These are known risks the maintainer has accepted in writing instead of fixing t
 entry gives the acceptance and its reason word for word as signed, and the condition that
 reopens it. If you find one of them is worse than its entry says, report it privately as above.
 
+### F-005: the live `NftSwap` can take payment for a recalled NFT on a hand-built transaction
+
+- **Accepted:** "I accept that the live NftSwap can take payment for a recalled NFT on a hand-built transaction, because the app and kit refuse listings of recallable NFTs."
+- **Reopens:** a listing of a recallable asset is found, or v2 is deployed.
+- **Signed:** bigdev · Fri 27 Nov 2026
+
+The acceptance was signed to take effect once the app and kit guard against recallable NFTs
+was deployed and read back; that deploy is recorded. The guard is in the app and the kit only:
+a transaction sent to the component directly does not pass through it. The v2 source change
+for F-005 is described in
+[`escrow/scrypto/guild-marketplace-escrow-v2/README.md`](./escrow/scrypto/guild-marketplace-escrow-v2/README.md).
+
 ### F-008: whoever holds a listing receipt can cancel that listing to themselves (live `NftSwap`)
 
 - **Accepted:** "I accept that whoever holds a listing receipt can cancel that listing to themselves on the live swap, because the receipt is the seller's key."
@@ -95,6 +107,21 @@ The v2 source change for F-008 is described in
 - **Accepted:** "I accept that the token whitelist checks divisibility only, because only reviewed tokens are whitelisted."
 - **Reopens:** a token is added to the whitelist.
 - **Signed:** bigdev · Fri 27 Nov 2026
+
+### L-2: the owner-only max-arbiter-fee setter allows up to 100% (live escrow)
+
+- **Accepted:** "I accept that the owner-only setter on the live escrow allows a max arbiter fee up to 100% while setup caps it at 50%, because only the owner badge can call it and every change emits a public event."
+- **Reopens:** the max arbiter fee is set above 50%, or the owner badge changes hands, or v2 is deployed.
+- **Signed:** bigdev · Sun 29 Nov 2026
+
+### I-1: a seller can extend their own listing past the 30-day horizon (live `NftSwap`)
+
+- **Accepted:** "I accept that a seller can extend their own listing on the live swap past the 30-day horizon, because only the receipt holder can extend it and a longer listing takes nothing from a buyer."
+- **Reopens:** a report of harm from a long-lived listing, or v2 is deployed.
+- **Signed:** bigdev · Sun 29 Nov 2026
+
+The v2 source changes for L-2 and I-1 are described in
+[`escrow/scrypto/guild-marketplace-escrow-v2/README.md`](./escrow/scrypto/guild-marketplace-escrow-v2/README.md).
 
 ### The dashboard's Content-Security-Policy allows `unsafe-inline` and `unsafe-eval`
 

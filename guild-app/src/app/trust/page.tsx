@@ -118,15 +118,16 @@ const KNOWN_ISSUES = [
   {
     // Same facts as STATE.md "Disclosures" and the v2 package README
     // (escrow/scrypto/guild-marketplace-escrow-v2/README.md, rows F-005 and
-    // F-008, lines 8-10). F-008's acceptance is SECURITY.md "Accepted risks".
+    // F-008, lines 8-10). F-005's and F-008's acceptances are SECURITY.md
+    // "Accepted risks".
     title: "NFT swap: two known findings on the live contract (F-005, F-008)",
-    body: "Found 2026-10-13. The NftSwap component running on mainnet was built from the original source and still carries both; its blueprint is unchanged. F-005: after an issuer recalls a listed NFT, a buyer can pay for an empty bucket. The site's swap pages and the agent kit refuse NFTs whose issuer can recall them, but that guard is in the app only: a transaction sent to the component directly does not pass through it. F-008: whoever holds a listing receipt can cancel that listing to themselves, because the receipt is the seller's key. The maintainer has accepted F-008 in writing (SECURITY.md, Accepted risks); it reopens on a receipt-theft report or a v2 deploy. Fixes for both exist in source only (escrow/scrypto/guild-marketplace-escrow-v2), not deployed.",
+    body: "Found 2026-10-13. The NftSwap component running on mainnet was built from the original source and still carries both; its blueprint is unchanged. F-005: after an issuer recalls a listed NFT, a buyer can pay for an empty bucket. The site's swap pages and the agent kit refuse NFTs whose issuer can recall them, but that guard is in the app only: a transaction sent to the component directly does not pass through it. F-008: whoever holds a listing receipt can cancel that listing to themselves, because the receipt is the seller's key. The maintainer has accepted both in writing (SECURITY.md, Accepted risks): F-005 because the app and kit refuse listings of recallable NFTs, reopening if such a listing is found or v2 is deployed; F-008 reopening on a receipt-theft report or a v2 deploy. Fixes for both exist in source only (escrow/scrypto/guild-marketplace-escrow-v2), not deployed.",
   },
   {
-    // Mirrors SECURITY.md "Accepted risks" (signed 2026-11-27): one line per
+    // Mirrors SECURITY.md "Accepted risks" (signed 2026-11-27 and 2026-11-29): one line per
     // entry with its signed reason. Change both together.
     title: "Risks accepted in writing",
-    body: "SECURITY.md in the repository (Accepted risks, signed 2026-11-27) lists what the maintainer has accepted instead of fixing now, each with its reason and what reopens it: F-008 (above); a poster can collect the expiry bounty on their own task (small and self-directed); the reward-token whitelist checks divisibility only (only reviewed tokens are whitelisted); this site's Content-Security-Policy allows unsafe-inline and unsafe-eval (no user-controlled HTML sink exists); and a low-severity elliptic alert in this site's dependencies (no fixed version exists, and the app never signs with secp256k1).",
+    body: "SECURITY.md in the repository (Accepted risks, signed 2026-11-27 and 2026-11-29) lists what the maintainer has accepted instead of fixing now, each with its reason and what reopens it: F-005 and F-008 (above); a poster can collect the expiry bounty on their own task (small and self-directed); the reward-token whitelist checks divisibility only (only reviewed tokens are whitelisted); the owner-only max-arbiter-fee setter on the live escrow allows up to 100% while setup caps it at 50% (only the owner badge can call it, and every change emits a public event); a seller can extend their own NftSwap listing past the 30-day horizon (only the receipt holder can extend it); this site's Content-Security-Policy allows unsafe-inline and unsafe-eval (no user-controlled HTML sink exists); and a low-severity elliptic alert in this site's dependencies (no fixed version exists, and the app never signs with secp256k1).",
   },
   {
     title: "The agent SDK is not on npm",
