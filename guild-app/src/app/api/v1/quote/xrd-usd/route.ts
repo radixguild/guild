@@ -66,13 +66,15 @@
  * 2026-11-19: the frozen ALERT (not the detector) now holds 15 min before it
  * pages — Astrolescent's ~16-min update cadence made it raise and clear every
  * cycle; see FROZEN_ALERT_DEBOUNCE_MS.
+ * 2026-12-14: the hold is 60 min. Quiet markets repeat a value across two or
+ * three updates (31-47 min unchanged), which still paged; see the same const.
  *
  * Design: docs/design/rfp-offers-2026-07-06.md Chunk A
  */
 
 import { NextResponse } from "next/server";
 import { XRD_ADDRESS } from "@/lib/radix";
-import { evaluateAlert, evaluateNetworkHalt, NETWORK_HALT_ALERT_KEY } from "@/lib/alerts";
+import { evaluateAlert, evaluateNetworkHalt, humanDuration, NETWORK_HALT_ALERT_KEY } from "@/lib/alerts";
 import { operatorHaltEngaged, readLedgerTip } from "@/lib/gateway";
 
 // ── Operator alerts — edge-triggered, persisted, inhibited by a network halt ──
@@ -86,12 +88,24 @@ const ALERT_FAIL_CLOSED = "quote-xrd-usd-failclosed";
 
 /**
  * How long the frozen-primary ALERT holds (alert-core `debounceMs`) before it
- * pages. Astrolescent updates roughly every 16 minutes, just past the
- * 15-minute detector, so without this the alert raised and cleared once per
- * update. Alert only: serving still switches to CoinGecko at
- * PRIMARY_FROZEN_AFTER_MS, so a 🔴 now means 30+ minutes unchanged.
+ * pages. Alert only: serving still switches to CoinGecko at
+ * PRIMARY_FROZEN_AFTER_MS, so a 🔴 means 75+ minutes unchanged.
+ *
+ * 2026-11-19 (15 min): Astrolescent updates roughly every 16 minutes, just past
+ * the 15-minute detector, so with no hold the alert raised and cleared once
+ * per update.
+ *
+ * 2026-12-14 (60 min): in a quiet market two or three updates in a row carry
+ * the same value, so the rate sits unchanged for 31-47 minutes and the 30-min
+ * bar still paged, then cleared at the next update a minute or two later.
+ * Measured from the box's own logs, 2026-11-30 to 2026-12-14: 323 detector
+ * trips, 24 of them paged at the 15-min hold, the longest run unchanged was
+ * 47 min, and none would page at this hold. On 2026-12-13 16:19-16:51Z
+ * CoinGecko moved 0.006% while the rate sat unchanged: a quiet market, not a
+ * freeze. A real halt is the `network-halt` incident's job (ledger tip age);
+ * this alert is inhibited while it is open.
  */
-const FROZEN_ALERT_DEBOUNCE_MS = 15 * 60_000;
+const FROZEN_ALERT_DEBOUNCE_MS = 60 * 60_000;
 
 /** Fire-and-forget: never blocks or throws into the request path. */
 function observe(key: string, condition: boolean, title: string, detail?: string): void {
@@ -306,16 +320,18 @@ export async function GET() {
   }
 
   if (astroFrozen) {
+    const frozenForMs = now - (primaryObservation?.firstSeenAt ?? now);
     console.error(
       "[quote/xrd-usd] Primary source frozen — rate unchanged past threshold, falling back",
-      { rate: astro, frozenForMs: now - (primaryObservation?.firstSeenAt ?? now) },
+      { rate: astro, frozenForMs },
     );
     observe(
       ALERT_FROZEN,
       true,
       FROZEN_TITLE,
-      `Unchanged rate ${astro} for over ${Math.floor(PRIMARY_FROZEN_AFTER_MS / 60_000)} min. ` +
-        `Usual cause: Radix halted, so the DEX pools it prices off are not trading. ` +
+      `Unchanged rate ${astro} for ${humanDuration(frozenForMs)}. ` +
+        `A Radix halt opens network-halt, which silences this alert; with no halt open, ` +
+        `Astrolescent has stopped updating or the DEX pools it prices off have not traded. ` +
         `The feed answers 200 throughout, so nothing else would notice.`,
     );
   }
