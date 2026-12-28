@@ -7,7 +7,8 @@
 
 > ⚠️ **STATUS + SCOPE (added 2026-08-15).** The pooled/mutualised model below does not
 > exist. What is live is far simpler: a per-task insurance vault alongside the reward, with
-> `min_insurance_fraction` = **0.05 (5%)** on the deployed component — **not the 2% this doc
+> `min_insurance_fraction` = **0** on the deployed component (ledger read 2026-12-28) and the app
+> funds 5% — **not the 2% this doc
 > uses** in its flow diagrams and pool math. It is a poster-paid premium, refunded to the
 > poster when unused: `cancel_task` credits the poster reward **and** insurance, and on
 > `auto_resolve_dispute` the insurance returns to the poster whole while the reward splits

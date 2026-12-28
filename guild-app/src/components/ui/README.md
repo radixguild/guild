@@ -9,7 +9,7 @@ dark-mode first. Most components accept `className` for composition.
 | Component | File | Base | Notes |
 |-----------|------|------|-------|
 | Alert | alert.tsx | Custom | Alert, AlertTitle, AlertDescription, AlertAction |
-| Badge | badge.tsx | Custom | Inline badge with variants |
+| Badge | badge.tsx | `@base-ui/react/use-render` | Inline badge with variants |
 | Button | button.tsx | @base-ui/react/button | Button with size and variant options |
 | Card | card.tsx | Custom | Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter |
 | Dialog | dialog.tsx | @base-ui/react/dialog | Modal dialog with overlay and content |

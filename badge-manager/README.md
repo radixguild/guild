@@ -41,8 +41,8 @@ deployed package, not by label.
 
 Note the live Guild Member badge's operational caveats (chain-read 2026-07-31, see
 `docs/PROJECT-COMPONENTS.md` §4): uniqueness is per *username* (the username IS the NFT id,
-`src/lib.rs:195,287`), the badge is permanently transferable, and every `*_updater` role is
-`DenyAll`.
+`src/lib.rs:195,287`), the badge is permanently transferable, and the mint, burn, withdraw, deposit, recall and freeze
+updaters are `DenyAll`; badge data stays updatable by the minter badge.
 
 ## Build
 

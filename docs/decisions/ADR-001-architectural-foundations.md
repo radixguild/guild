@@ -15,8 +15,8 @@
 > instrument that was actually signed is a *native per-call royalty dial* (DB-2) — `Xrd(0)`
 > and updatable on `create_task`, `Free` and **locked** on `claim_task`/`submit_task`/
 > `withdraw_worker` ("workers pay 0, forever", on-ledger). Decision 3's MVP setting
-> **`insurance_rate_pct` (default 2%)** is also not live: the deployed component enforces
-> `min_insurance_fraction` = **0.05**. `GuildRegistry` and `GuildTreasury` do not exist.
+> **`insurance_rate_pct` (default 2%)** is also not live: the deployed component's
+> `min_insurance_fraction` is **0** (ledger read 2026-12-28) and the app funds 5%. `GuildRegistry` and `GuildTreasury` do not exist.
 > Parameter ground truth is `ESCROW-PARAMETER-SHEET.md`; live values `ESCROW-ADDRESSES.md`.
 
 # ADR-001 — Architectural Foundations

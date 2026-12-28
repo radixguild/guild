@@ -8,6 +8,9 @@
      (services/ports) and docs/ESCROW-ADDRESSES.md (deployed components). -->
 # Guild System Architecture Map
 
+> **Historical (2026-05-19). Not the current system.** The live escrow is
+> `escrow/scrypto/guild-marketplace-escrow`; see [`../../STATE.md`](../../STATE.md).
+
 > **Version:** 1.0
 > **Date:** 2026-05-19
 > **Purpose:** Full system architecture reference for infographic creation

@@ -28,7 +28,7 @@ process manager gives the dashboard. Every name the services read is in [`ENVIRO
 | Health route | yes | `guild-app/src/app/api/health/route.ts` |
 | Process manager definition | no | operator step, not in this repo: define the dashboard and the bot as managed processes with the working directory, command and environment of the sections below |
 | Reverse proxy and TLS | no | operator step, not in this repo: terminate TLS for `<domain>`, proxy to the dashboard on loopback, and serve `/kit/*` straight from `<kit-dir>` |
-| Pre-restart launch gate | no | operator step, not in this repo: a check run against the built candidate before it is swapped in (`docs/AUDITOR-GUIDE.md:245-247` and `docs/HOW-IT-WORKS.md:87` say this gate is kept outside the repository) |
+| Pre-restart launch gate | no | operator step, not in this repo: a check run against the built candidate before it is swapped in (`docs/AUDITOR-GUIDE.md:338-339` and `docs/HOW-IT-WORKS.md:89` say this gate is kept outside the repository) |
 
 ## Prerequisites
 

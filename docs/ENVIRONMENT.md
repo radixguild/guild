@@ -50,7 +50,7 @@ Server-side names are read at request time unless the `Where read` column says o
 | `GAME_DAILY_ROLLS` | server | `guild-app/src/db/queries/game.ts:11` | optional | 3 | public |
 | `PR_VERIFY_PRIVATE_REPOS` | server | `guild-app/src/lib/pr-verify.ts:175` | optional | empty | public (not a key, but its value lists private repository names; keep it out of public configuration) |
 | `GITHUB_TOKEN` | server | `guild-app/src/lib/pr-verify.ts:156` | optional | requests are unauthenticated when unset | secret |
-| `ASTROLESCENT_PRICE_URL` | server | `guild-app/src/app/api/v1/quote/xrd-usd/route.ts:121` | optional | built-in price URL at that line | public |
+| `ASTROLESCENT_PRICE_URL` | server | `guild-app/src/app/api/v1/quote/xrd-usd/route.ts:135` | optional | built-in price URL at that line | public |
 | `X402_ENABLED` | server | `guild-app/src/lib/x402/config.ts:17` | optional | off unless the value is `true` | public |
 | `X402_PAY_TO` | server | `guild-app/src/lib/x402/config.ts:33` | required when `X402_ENABLED` is `true` (refuses to advertise payment without it, `x402/config.ts:34-37`) | none | public |
 | `X402_ASSET` | server | `guild-app/src/lib/x402/config.ts:40` | optional | the XRD resource constant | public |
@@ -65,20 +65,20 @@ Server-side names are read at request time unless the `Where read` column says o
 | `NEXT_PUBLIC_BADGE_NFT` | build | `guild-app/src/lib/config.ts:16` | optional | built-in mainnet default | public |
 | `NEXT_PUBLIC_ADMIN_BADGE` | build | `guild-app/src/lib/config.ts:23` | optional | built-in mainnet default | public |
 | `NEXT_PUBLIC_AGENT_BADGE_NFT` | build | `guild-app/src/lib/config.ts:32` | optional | empty | public |
-| `NEXT_PUBLIC_KIT_TARBALL_URL` | build | `guild-app/src/lib/config.ts:109` | optional | `<NEXT_PUBLIC_SITE_URL>/kit/agent.tgz` | public |
+| `NEXT_PUBLIC_KIT_TARBALL_URL` | build | `guild-app/src/lib/config.ts:118` | optional | `<NEXT_PUBLIC_SITE_URL>/kit/agent.tgz` | public |
 | `NEXT_PUBLIC_KIT_SHA256` | build | `guild-app/src/lib/kit.ts:18` | optional; a value that is not 64 lowercase hex characters counts as unset (`kit.ts:19`) | none: the page shows no hash | public |
 | `NEXT_PUBLIC_KIT_VERSION` | build | `guild-app/src/lib/kit.ts:22` | optional | none | public |
-| `NEXT_PUBLIC_ESCROW_PACKAGE` | build | `guild-app/src/lib/config.ts:157` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_ESCROW_COMPONENT` | build | `guild-app/src/lib/config.ts:165` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_ESCROW_RECEIPT_RESOURCE` | build | `guild-app/src/lib/config.ts:182` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_ESCROW_CLAIM_RECEIPT_RESOURCE` | build | `guild-app/src/lib/config.ts:188` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_ESCROW_CLAIM_BOND_XRD` | build | `guild-app/src/lib/config.ts:201` | optional | `76.45` | public |
-| `NEXT_PUBLIC_ESCROW_EXPIRE_GRACE_SECS` | build | `guild-app/src/lib/config.ts:222` | optional | `3600` | public |
-| `NEXT_PUBLIC_ESCROW_HUMAN_SUBMIT_DEADLINE_SECS` | build | `guild-app/src/lib/config.ts:231` | optional | `604800` | public |
-| `NEXT_PUBLIC_ESCROW_EXPIRE_BOUNTY_PCT` | build | `guild-app/src/lib/config.ts:240` | optional | `0.1` | public |
-| `NEXT_PUBLIC_NFT_SWAP_PACKAGE` | build | `guild-app/src/lib/config.ts:261` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_NFT_SWAP_COMPONENT` | build | `guild-app/src/lib/config.ts:265` | optional | built-in mainnet default | public |
-| `NEXT_PUBLIC_CV2_COMPONENT` | build | `guild-app/src/lib/config.ts:283` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_ESCROW_PACKAGE` | build | `guild-app/src/lib/config.ts:166` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_ESCROW_COMPONENT` | build | `guild-app/src/lib/config.ts:174` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_ESCROW_RECEIPT_RESOURCE` | build | `guild-app/src/lib/config.ts:191` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_ESCROW_CLAIM_RECEIPT_RESOURCE` | build | `guild-app/src/lib/config.ts:197` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_ESCROW_CLAIM_BOND_XRD` | build | `guild-app/src/lib/config.ts:210` | optional | `76.45` | public |
+| `NEXT_PUBLIC_ESCROW_EXPIRE_GRACE_SECS` | build | `guild-app/src/lib/config.ts:231` | optional | `3600` | public |
+| `NEXT_PUBLIC_ESCROW_HUMAN_SUBMIT_DEADLINE_SECS` | build | `guild-app/src/lib/config.ts:240` | optional | `604800` | public |
+| `NEXT_PUBLIC_ESCROW_EXPIRE_BOUNTY_PCT` | build | `guild-app/src/lib/config.ts:249` | optional | `0.1` | public |
+| `NEXT_PUBLIC_NFT_SWAP_PACKAGE` | build | `guild-app/src/lib/config.ts:270` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_NFT_SWAP_COMPONENT` | build | `guild-app/src/lib/config.ts:274` | optional | built-in mainnet default | public |
+| `NEXT_PUBLIC_CV2_COMPONENT` | build | `guild-app/src/lib/config.ts:292` | optional | built-in mainnet default | public |
 | `NEXT_PUBLIC_FEATURE_ESCROW` | build | `guild-app/src/lib/features.ts:6` | optional | off unless the value is `true` | public |
 | `NEXT_PUBLIC_FEATURE_DISPUTES` | build | `guild-app/src/lib/features.ts:85` | optional | off unless the value is `true` | public |
 | `NEXT_PUBLIC_FEATURE_CV2_WRITES` | build | `guild-app/src/lib/features.ts:96` | optional | off unless the value is `true` | public |
@@ -93,7 +93,7 @@ Server-side names are read at request time unless the `Where read` column says o
 | `NEXT_PUBLIC_GIFT_BTC_ADDRESS` | build | `guild-app/src/lib/gift.ts:43` | optional | empty (the rail is off) | public |
 | `NEXT_PUBLIC_GIFT_STRIPE_URL` | build | `guild-app/src/lib/gift.ts:44` | optional | empty (the rail is off) | public |
 | `NEXT_PUBLIC_GIFT_PAYPAL_URL` | build | `guild-app/src/lib/gift.ts:45` | optional | empty (the rail is off) | public |
-| `NEXT_DIST_DIR` | build | `guild-app/next.config.ts:165,177` | optional | `.next` | public |
+| `NEXT_DIST_DIR` | build | `guild-app/next.config.ts:174,177` | optional | `.next` | public |
 | `GUILD_E2E_BUILD` | build, test only | `guild-app/next.config.ts:146`, `guild-app/src/lib/rola.ts:167` | leave unset for any real build (`next.config.ts:127-144`) | empty | public |
 | `GUILD_E2E_AUTH_BYPASS` | test only | `guild-app/src/lib/rola.ts:167` | leave unset outside the e2e harness (`rola.ts:167` needs both this and `GUILD_E2E_BUILD` to be `1`) | unset | public |
 | `PLAYWRIGHT_E2E` | test only | `guild-app/next.config.ts:194` | optional | unset | public |

@@ -23,7 +23,7 @@ The `AgentBadge` resource is created with:
 | `withdrawer` | `deny_all` | Agent cannot transfer badge to evade recall |
 | `withdrawer_updater` | `deny_all` | Non-transferability is permanent |
 | `depositor` | `allow_all` | Mint flow can deposit to any account |
-| `minter` | `require(owner_badge)` | Only operator can mint new badges |
+| `minter` | the component only (`global_caller`) | minting goes through `mint_agent_badge`, restricted to the owner badge |
 | `burner` | `require(owner_badge)` | Only operator can burn |
 | `non_fungible_data_updater` | `deny_all` | Badge data is immutable post-mint |
 
@@ -36,7 +36,7 @@ All `*_updater` roles are `deny_all` — the role configuration is permanently l
 cargo build --release --target wasm32-unknown-unknown
 ```
 
-⚠️ **macOS users**: this hits the bulk-memory WASM issue on Rust >= 1.82 (ledger builds and tests run on Linux CI only). Build on Linux (or a Docker container with `rust:1.81-bookworm`).
+⚠️ **macOS users**: the WASM build needs Linux or a Linux container; it does not build on macOS. The toolchain is pinned in `rust-toolchain.toml` (Rust 1.92.0).
 
 ## Test
 

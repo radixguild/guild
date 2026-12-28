@@ -79,16 +79,15 @@ fungible operator badge `ADMIN_BADGE`. *(corrected 2026-09-23)*
 **Earned by:** Scrypto deployments, tool creation, infrastructure work
 **Mint:** Peer-nominated, admin-confirmed
 
-## How Badges Work Together
+## How badges would work together (proposal, not built)
 
 ```
 User Profile (one wallet):
-├── guild_member    → member (1x vote) — everyone starts here
+├── guild_member    → member — everyone starts here
 ├── guild_voter     → dedicated — earned through consistent voting
 ├── guild_contributor → core contributor — earned through bounties
 └── guild_builder   → architect — earned through code contributions
 
-Combined voting weight: base tier × role multipliers
 Dashboard shows: all badges stacked on profile
 Bot /badge shows: primary badge + earned badges list
 ```

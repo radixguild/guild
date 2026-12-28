@@ -117,7 +117,7 @@ Two fields are **not** real:
   "details":{"type":"NotSyncedUpError", ...}}
   ```
 
-  That was the mainnet halt (2026-08-31 to 2026-09-11, per `SECURITY.md`), which was
+  That was the mainnet halt (2026-08-31 to 2026-09-11), which was
   still underway when the fixture was built, not a bug in this package —
   `buildCredentialFromReceipt()` is specifically designed to degrade to
   `state_version: null` on a Gateway failure rather than throw, because a

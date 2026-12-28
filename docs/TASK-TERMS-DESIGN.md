@@ -37,7 +37,7 @@ template gallery (removed by PR A — its soul survives as deliverable-type defa
 The in-repo blueprint (`escrow/scrypto/guild-marketplace-escrow/src/lib.rs`) is far richer
 than the app exposes. Capability inventory:
 
-| Blueprint capability | Method(s) | App exposes today? |
+| Blueprint capability | Method(s) | App exposed on 2026-06-11 |
 |---|---|---|
 | Multi-token rewards (whitelist + per-token min + freeze) | `add/remove_accepted_token`, `freeze/unfreeze_token`, `create_task(reward: Bucket, …)` | ❌ XRD hardcoded |
 | Per-task arbiter fee (capped by config) | `create_task(arbiter_fee_pct)`, `resolve_dispute` | ❌ |
@@ -126,7 +126,7 @@ string change.
 | Requirements gate (clock starts only when buyer provides inputs) | No "I was never told X" | Task not claimable until terms complete + escrow funded (funding half shipped) |
 | Packages (pre-scoped tiers) | Scope ambiguity dies before purchase | Deliverable-type defaults + acceptance checklist (10, 12, 13) |
 | Delivery clock (⚠️ no extensions) | Stale claims don't rot | Blueprint `expire_claim` + a `claim_deadline` fixed at claim time — surface the countdown in UI (shipped: `escrow-truth.tsx`). **There is no "extend" to build**: DB-3 (2026-08-06) removed the heartbeat leg outright, and `settle_by_agreement` is Wave-B. |
-| Auto-complete on buyer silence (3 days) | Ghosting doesn't pay | Review-window term (9); after lapse worker raises dispute; at migration prefer SplitEvenly/arbiter so first-mover-wins stops being the meta (closes smoke finding 8) |
+| Auto-complete on buyer silence (3 days) | Ghosting doesn't pay | Review-window term (9); enforced on-chain (72h): after it anyone may call `release_after_review_timeout` |
 | Seller levels + metrics | Trust priced in before contact | Trust tiers (PR C below) |
 
 ## 4. Trust tiers (PR C)

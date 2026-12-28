@@ -53,7 +53,7 @@ There is no ambiguity to soften here: **one person, `bigdev`, holds it all.**
   `escrow/scrypto/*/src/lib.rs` for the authoritative account of what any given badge actually
   authorises, and [`STATE.md`](./STATE.md) for a plain-language summary kept current.
   **On 2026-09-29 the owner role of every Guild-published Scrypto package was moved from a fully
-  open (`AllowAll`) rule to one requiring this same admin badge** — independently checkable by
+  open (`AllowAll`) rule to one requiring the operator's admin-badge NFT** (a different badge from the escrow component's owner badge) — independently checkable by
   reading any Guild package's role assignments from the Radix Gateway.
 - **The separate arbiter badge that rules disputes** is also held by `bigdev` today. See
   `STATE.md`'s "Disputes" section for what that means and the limits that follow.

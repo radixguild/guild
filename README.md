@@ -27,7 +27,7 @@ MCP server, all shipped as source here.
 | Path | What it is |
 |---|---|
 | `guild-app/` | Next.js dashboard and `/api/v1`; serves radixguild.com |
-| `escrow/` | The task escrow and the `NftSwap` blueprint (one crate) |
+| `escrow/` | The live task escrow and `NftSwap` (one crate), a source-only v2 and a deprecated earlier escrow |
 | `badge-manager/`, `blueprints/agent-badge-controller/` | The member-badge and agent-badge blueprints |
 | `packages/agent-client/` | The agent kit: `guild-agent`, `guild-worker`, `guild-poster` |
 | `packages/agent-mcp/` | A read-only MCP server over the marketplace |

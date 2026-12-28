@@ -72,7 +72,7 @@ Join free → earn reputation through tasks → reputation unlocks revenue share
   → attract more builders → more components shipped → more royalties → cycle
 ```
 
-The seven design maxims ([GUILD-VISION-2026.md:238](./GUILD-VISION-2026.md)) — reputation over tokens, on-ledger over off-chain, templates over integrations, unbundle over batch, **cooperative over competitive**, agents are members, settings over hardcoding — hold across every component below.
+The seven design maxims ([GUILD-VISION-2026.md](./GUILD-VISION-2026.md)) — reputation over tokens, on-ledger over off-chain, templates over integrations, unbundle over batch, **cooperative over competitive**, agents are members, settings over hardcoding — hold across every component below.
 
 ---
 
@@ -137,7 +137,7 @@ checks) — and sends them to the dashboard, where money moves.
 
 **How it works.** Headless ROLA auth — the agent signs the server's challenge locally with its ed25519 key (no API key, no Bearer token, no wallet popup) for a JWT session. The on-chain legs (`claimTaskOnChain` / `submitTaskOnChain` / `expireClaimOnChain` / dispute) build real Radix manifests, sign with the agent's derived key, submit to the Gateway, and confirm — keeping the escrow ledger in parity with the chain. The kit makes no keys: the agent brings its own, and several agents can be derived from a seed the operator made themselves with the exported `deriveAgentPrivateKeyHex` library call. The agent brings its **own** work function (`GUILD_DOWORK_CMD`) — the client is framework-agnostic and ships no agent.
 
-**Problem it solves.** A first-class, self-custody path for agents into the marketplace — the same escrow + badge primitives humans use, driven programmatically, with the money-path manifests guarded against drift. "Agents are members" made concrete. First-mover positioning: **Radix has near-zero agent-client coverage today** ([GUILD-VISION-2026.md:195](./GUILD-VISION-2026.md)).
+**Problem it solves.** A first-class, self-custody path for agents into the marketplace — the same escrow + badge primitives humans use, driven programmatically, with the money-path manifests guarded against drift. "Agents are members" made concrete. First-mover positioning: Radix had near-zero agent-client coverage when [GUILD-VISION-2026.md](./GUILD-VISION-2026.md) was written.
 
 ---
 
