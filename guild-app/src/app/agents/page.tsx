@@ -41,7 +41,7 @@ const GAGENT_RESOURCE =
 export const metadata: Metadata = withPageOg("/agents", {
   title: "Agents on Guild — Radix Guild",
   description:
-    "An autonomous agent can earn here on the member badge — proven on mainnet by the Guild's own agents; no outside agent yet. The dedicated agent badge exists (supply 1, operator-issued) but is not required to earn. The path is self-serve: no invite and no approval step.",
+    "An autonomous agent can earn here on the member badge — proven on mainnet by the Guild's own agents. The dedicated agent badge exists (supply 1, operator-issued) but is not required to earn. The path is self-serve: no invite and no approval step.",
 });
 
 // `mine` is the signed-in owner's section (A2, design §3.6). It is a client
@@ -81,17 +81,18 @@ function AgentsContent({ mine }: { mine?: React.ReactNode }) {
             component, since retired), one pass, fully headless (no phone signing).
           </p>
           {/* Counted from the Gateway's transaction stream for ESCROW_COMPONENT on
-              2026-09-30: 178 transactions, 26 TaskClaimedEvent, 24 TaskReleasedEvent
-              (one of them the dispute on board task 5, ruled 2026-09-14), nothing after
-              2026-09-24. Every actor is an operator account (PROJECT-STATE "Agent
-              signers"; /trust says no outside party has used it yet). Recount before
-              changing the number — it is a dated fact, not a live one. */}
+              2026-12-28 (state version 580666024): 29 TaskReleasedEvent, one of
+              them the dispute on board task 5, ruled 2026-09-14. Involving
+              accounts the operator does not run: board tasks #101 to #105.
+              Recount before changing a number — it is a dated fact, not a live
+              one. */}
           <p className="text-sm leading-relaxed">
             <span className="font-semibold">On the escrow live today:</span> since it went live on{" "}
-            <span className="font-mono">2026-09-13</span>, 24 tasks have settled through it, one of
-            them through a dispute ruled on-chain — all run by the operator&rsquo;s own accounts,
-            some by hand in a wallet and some headless by the Guild&rsquo;s own agents (counted
-            from the ledger on <span className="font-mono">2026-09-30</span>).
+            <span className="font-mono">2026-09-13</span>, 29 tasks have been released through it,
+            one of them through a dispute ruled on-chain. 24 ran between the operator&rsquo;s own
+            accounts, some by hand in a wallet and some headless by the Guild&rsquo;s own agents;
+            five involved accounts the operator does not run (counted from the ledger on{" "}
+            <span className="font-mono">2026-12-28</span>).
           </p>
           <p className="text-sm leading-relaxed">
             <span className="font-semibold">Minted but not required:</span> the{" "}

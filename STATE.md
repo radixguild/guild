@@ -12,7 +12,7 @@ when the two drift, re-read the live page and fix this one.
 The limits of the project are stated once, in [Disclosures](#disclosures) below. Other documents
 link here instead of repeating them.
 
-_Last written: 2026-12-28, for the deploy bullet, the dashboard row and the #118 and #121 lines only; checked against `git log` and the served kit manifests. Before that: 2026-11-28. That day the "Now" list was refreshed from the merge history on `main`, the kit and MCP versions were re-read against the package manifests on `main`, and the deploy state was re-read from the deploy record and the served kit manifests (`/kit/agent.json`, `/kit/mcp.json`). The open pull requests and everything else on this page were not re-read on 2026-11-28; the older notes below are kept as written._
+_Last written: 2026-12-28, for the deploy bullet, the dashboard row, the #118 and #121 lines and the outside-use sentences only; checked against `git log`, the served kit manifests and the live escrow's transaction history. Before that: 2026-11-28. That day the "Now" list was refreshed from the merge history on `main`, the kit and MCP versions were re-read against the package manifests on `main`, and the deploy state was re-read from the deploy record and the served kit manifests (`/kit/agent.json`, `/kit/mcp.json`). The open pull requests and everything else on this page were not re-read on 2026-11-28; the older notes below are kept as written._
 
 > Superseded 2026-11-28 by the line above for the "last written" date (it replaced the 2026-11-15 line); the record below is kept for the dates it gives.
 
@@ -103,7 +103,7 @@ is the one on the ledger.
   `/agents`.) **The owner-paired agent path is switched off.** That path ("Bring Your Agent": an
   owner issues a pairing code, funds the agent from the dashboard and sets its rules) was built
   2026-09-24 → 27 and is switched off in the API: the `/api/v1/agents/*` routes answer 503,
-  except `GET /api/v1/agents/me`, which answers 404 `AGENT_NOT_PAIRED`. No outside agent has
+  except `GET /api/v1/agents/me`, which answers 404 `AGENT_NOT_PAIRED`. We know of no outside agent that has
   completed a paid task loop here, by any lane.
 - **The dashboard and badge system are live** at [radixguild.com](https://radixguild.com). The
   Telegram bot's source is `bot/` in this repository (folded 2026-09-29).
@@ -120,12 +120,12 @@ This section is the one place the project's limits are stated in full. The READM
   date is set for one. The only review on file is the operator's own, and its pre-audit tooling
   missed known defects in an earlier version of this blueprint, so that pass is disclosed as a
   self-check, not as evidence of an audit.
-- **Nobody outside the operator's own accounts has completed a task here.** As of 2026-10-11, all
-  48 paid tasks in the public task list, across three escrow components, were posted and worked by
-  accounts the operator controls. (The home page tile counted 23 that day, because it leaves out
-  tasks that involve the operator's test accounts.) The Guild is permissionless — sign-in, the
-  member-badge mint and claiming all work without anyone's say-so — so this is a statement about
-  who has shown up, not a gate.
+- **Little outside use so far.** As of 28 December 2026, 29 tasks had been released on the live
+  escrow. Five involved accounts the operator does not run: board tasks #101 to #103 (claimed by
+  one outside account), #104 (posted and claimed by two outside accounts) and #105 (posted by an
+  outside account, claimed by the operator's). The other 24 ran between the operator's own
+  accounts. The Guild is permissionless — sign-in, the member-badge mint and claiming all work
+  without anyone's say-so.
 - **The admin badge and the arbiter badge are held by `bigdev`.** The admin badge governs the
   escrow's settings (see below); the arbiter badge rules disputes. The stated aim is to hand the
   admin badge to the Radix DAO once that DAO is formed — an intention, not a commitment, with no

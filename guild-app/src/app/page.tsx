@@ -283,17 +283,14 @@ function Dashboard() {
               <span className="text-xs text-muted-foreground">Total Paid Out</span>
               <span className="font-mono font-bold text-primary">{Number(data.tasks.stats.totalPaidXrd)} XRD</span>
             </div>
-            {/* Re-checked 2026-10-11 against /api/v1/tasks: the 23 paid tasks
-                counted here (getTaskStats leaves out tasks that involve the
-                accounts in GUILD_TEST_ACCOUNTS), and the 48 in the public task
-                list across three escrow components, all ran between accounts
-                the operator controls. One of the 23 (board task 69, chain task
-                5) settled by a dispute split, which the total counts at its
-                full reward. Delete the first sentence the day an outside
-                account completes a task; revisit the second when another
-                dispute settles. */}
+            {/* Dated facts, not live ones: recount before changing a number.
+                Checked 2026-12-28 against /api/v1/tasks and the Gateway's
+                transaction stream for the live escrow. Accounts the operator
+                does not run claimed #101 to #104 and posted #104 and #105.
+                #69 is the one dispute split. */}
             <p className="text-[11px] text-muted-foreground">
-              Every task so far was posted and completed by the operator&rsquo;s own accounts. One
+              As of 28 December 2026, most paid tasks ran between the operator&rsquo;s own accounts.
+              Five involved accounts the operator does not run: #101 to #105. One
               paid task settled by a dispute split: the total counts its full reward, and its
               worker was credited half.
             </p>
