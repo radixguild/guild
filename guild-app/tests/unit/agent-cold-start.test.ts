@@ -87,7 +87,7 @@ describe("the /agents cold-start copy states the constants the server uses", () 
   it("says plainly what is still missing, including that nobody outside has done it", () => {
     const all = COLD_START_LIMITS.join(" ")
     expect(all).toMatch(/not on npm/)
-    expect(all).toMatch(/No outside agent has completed this loop/)
+    expect(all).toMatch(/We know of no outside agent that has completed this loop/)
     // S1: the client IS installable — from the served tarball, whose hash is on the page.
     // "you cannot install it yet" was true until 2026-09-28 and must not come back.
     expect(all).toContain("npx -y -p https://radixguild.com/kit/agent.tgz guild-worker doctor")

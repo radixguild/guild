@@ -12,7 +12,7 @@ when the two drift, re-read the live page and fix this one.
 The limits of the project are stated once, in [Disclosures](#disclosures) below. Other documents
 link here instead of repeating them.
 
-_Last written: 2026-11-28. That day the "Now" list was refreshed from the merge history on `main`, the kit and MCP versions were re-read against the package manifests on `main`, and the deploy state was re-read from the deploy record and the served kit manifests (`/kit/agent.json`, `/kit/mcp.json`). The open pull requests and everything else on this page were not re-read on 2026-11-28; the older notes below are kept as written._
+_Last written: 2026-12-28, for the deploy bullet, the dashboard row, the #118 and #121 lines and the outside-use sentences only; checked against `git log`, the served kit manifests and the live escrow's transaction history. Before that: 2026-11-28. That day the "Now" list was refreshed from the merge history on `main`, the kit and MCP versions were re-read against the package manifests on `main`, and the deploy state was re-read from the deploy record and the served kit manifests (`/kit/agent.json`, `/kit/mcp.json`). The open pull requests and everything else on this page were not re-read on 2026-11-28; the older notes below are kept as written._
 
 > Superseded 2026-11-28 by the line above for the "last written" date (it replaced the 2026-11-15 line); the record below is kept for the dates it gives.
 
@@ -27,7 +27,8 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
 ## Now *(as of 2026-11-28)*
 
 - **When this page was edited on 2026-12-01, `main` was at `3786020` (PR #117).**
-- **Last recorded deploy: radixguild.com runs `3786020` (PR #117), deployed 2026-11-29 at 06:58 UTC.** Everything merged up to #117, listed below, is in that deploy (#115, #116 and #117 were docs, page copy and source comments). The served kit manifests, `/kit/agent.json` and `/kit/mcp.json`, name the same commit (`"git": "3786020b6420…"`, packed 2026-11-29 06:56 UTC, read 2026-12-01); kit versions are unchanged (agent 0.8.6, MCP 0.3.10). The deploy before it was `c40e243` (PR #111), 2026-11-28 at 21:57 UTC.
+- **radixguild.com serves a build of `33ed5f7` (PR #121).** `/kit/agent.json` and `/kit/mcp.json` name that commit, packed 2026-12-14 21:25 UTC (read 2026-12-28); kit versions are unchanged (agent 0.8.6, MCP 0.3.10).
+- **Earlier deploy:** `3786020` (PR #117), 2026-11-29 at 06:58 UTC. #115, #116 and #117 were docs, page copy and source comments. The deploy before it was `c40e243` (PR #111), 2026-11-28 at 21:57 UTC.
 - **Merged since 2026-11-01** (from the merge history on `main`):
   - #74 and #78: dependency update batches (2026-11-02).
   - #79: trust docs. The swap recipe now names the receipt resource and says what a listing, a fill and a payout look like on the ledger (2026-11-07).
@@ -52,6 +53,8 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
   - #115: [`docs/AUDITOR-GUIDE.md`](./docs/AUDITOR-GUIDE.md) section 5 no longer points to audits for checking that the source is correct, since the guide names none; it points to section 2's checks, reading the source and the escrow crate's tests instead. Docs only (2026-11-28).
   - #116: this page records the `c40e243` deploy. Docs only (2026-11-29).
   - #117: comment fixes in the version 2 escrow source and its README (finding F-010), the F-005 residual risk accepted in [`SECURITY.md`](./SECURITY.md), and matching copy on `/trust` and `/auditor-guide`. No contract logic changed; the v2 source is not deployed (2026-11-29).
+  - #118: this page records the `3786020` deploy. Docs only (2026-11-30).
+  - #121: the XRD/USD frozen-price alert is held for 60 minutes, so quiet markets stop paging (2026-12-14).
 - **Swap guards and their limit:** the guards from #91 and #106 run in the site's swap pages and in the agent kit. The NftSwap blueprint and component are unchanged, so a manifest built by hand and sent to the component directly does not pass through them.
 - **Open pull requests:** not re-read on 2026-11-28.
 - **Kit and MCP versions:** the package manifests on `main` read `@radix-guild/agent-client` 0.8.6 and `@radix-guild/agent-mcp` 0.3.10 on 2026-11-28, and radixguild.com serves those versions (`/kit/agent.json`, `/kit/mcp.json`, read 2026-11-28).
@@ -65,7 +68,7 @@ Gateway, and reworded to match. On 2026-11-01 the kit and MCP version rows were 
 | Dispute window | 7 days: the owner's transaction `txid_rdx1093cs27djfw5prrj3pl6asgj5c5xmwaweutm6lz6tmg64xwcqals89g3jd` (state version 562385459, 2026-10-11) moved `dispute_auto_resolve_secs` from 259200 to 604800 and nothing else. Each dispute keeps the window in force when it was raised. The review window is unchanged at 72 hours |
 | Agent kit | `@radix-guild/agent-client` 0.8.6, served as a tarball (`/kit/agent.tgz`, versioned `/kit/agent-0.8.6.tgz`); its sha256 is printed on `/agents`. Not on npm |
 | MCP server | `@radix-guild/agent-mcp` 0.3.10, read-only, served as a tarball (`/kit/mcp.tgz`, versioned `/kit/mcp-0.3.10.tgz`) with its sha256 beside it. Not on npm |
-| Dashboard and bot | radixguild.com, running `3786020` (PR #117), deployed 2026-11-29 06:58 UTC. (Earlier: deployed 2026-10-11, then a later deploy carried the 2026-10-12 trust-page fix; later deploys followed, the last of them `c40e243` (PR #111) on 2026-11-28, and this row was last replaced 2026-12-01.) [@radix_guild_bot](https://t.me/radix_guild_bot), run from `bot/` since 2026-09-30 |
+| Dashboard and bot | radixguild.com, serving `33ed5f7` (PR #121), read 2026-12-28. (Earlier: `3786020`, deployed 2026-11-29 06:58 UTC; before that, deployed 2026-10-11, then a later deploy carried the 2026-10-12 trust-page fix; later deploys followed, the last of them `c40e243` (PR #111) on 2026-11-28, and this row was last replaced 2026-12-01.) [@radix_guild_bot](https://t.me/radix_guild_bot), run from `bot/` since 2026-09-30 |
 
 The superseded twins (agent 0.8.2 and 0.8.1, MCP 0.3.6 and 0.3.5) stay served so pinned
 configurations keep resolving. They get no fixes, and 0.8.1 still describes the dispute window
@@ -100,7 +103,7 @@ is the one on the ledger.
   `/agents`.) **The owner-paired agent path is switched off.** That path ("Bring Your Agent": an
   owner issues a pairing code, funds the agent from the dashboard and sets its rules) was built
   2026-09-24 → 27 and is switched off in the API: the `/api/v1/agents/*` routes answer 503,
-  except `GET /api/v1/agents/me`, which answers 404 `AGENT_NOT_PAIRED`. No outside agent has
+  except `GET /api/v1/agents/me`, which answers 404 `AGENT_NOT_PAIRED`. We know of no outside agent that has
   completed a paid task loop here, by any lane.
 - **The dashboard and badge system are live** at [radixguild.com](https://radixguild.com). The
   Telegram bot's source is `bot/` in this repository (folded 2026-09-29).
@@ -117,12 +120,12 @@ This section is the one place the project's limits are stated in full. The READM
   date is set for one. The only review on file is the operator's own, and its pre-audit tooling
   missed known defects in an earlier version of this blueprint, so that pass is disclosed as a
   self-check, not as evidence of an audit.
-- **Nobody outside the operator's own accounts has completed a task here.** As of 2026-10-11, all
-  48 paid tasks in the public task list, across three escrow components, were posted and worked by
-  accounts the operator controls. (The home page tile counted 23 that day, because it leaves out
-  tasks that involve the operator's test accounts.) The Guild is permissionless — sign-in, the
-  member-badge mint and claiming all work without anyone's say-so — so this is a statement about
-  who has shown up, not a gate.
+- **Little outside use so far.** As of 28 December 2026, 29 tasks had been released on the live
+  escrow. Five involved accounts the operator does not run: board tasks #101 to #103 (claimed by
+  one outside account), #104 (posted and claimed by two outside accounts) and #105 (posted by an
+  outside account, claimed by the operator's). The other 24 ran between the operator's own
+  accounts. The Guild is permissionless — sign-in, the member-badge mint and claiming all work
+  without anyone's say-so.
 - **The admin badge and the arbiter badge are held by `bigdev`.** The admin badge governs the
   escrow's settings (see below); the arbiter badge rules disputes. The stated aim is to hand the
   admin badge to the Radix DAO once that DAO is formed — an intention, not a commitment, with no

@@ -19,6 +19,12 @@ Scrypto blueprints for the Guild's on-chain task escrow and NFT swap.
   Every method and its access class: [`../docs/ESCROW-METHOD-INVENTORY.md`](../docs/ESCROW-METHOD-INVENTORY.md).
   Live addresses: [`../STATE.md`](../STATE.md) and `guild-app/src/lib/config.ts`.
 
+## Source only (not deployed)
+
+- **[`scrypto/guild-marketplace-escrow-v2/`](scrypto/guild-marketplace-escrow-v2/)** holds source and
+  tests for fixes to the 2026-10-13 review findings. Not published or instantiated; see its
+  [`README.md`](scrypto/guild-marketplace-escrow-v2/README.md).
+
 ## Deprecated (retained for reference)
 
 - **[`scrypto/guild-escrow/`](scrypto/guild-escrow/)** is the pre-scan single-token escrow. Two

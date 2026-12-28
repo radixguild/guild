@@ -64,8 +64,8 @@ means hiring a big firm or trawling Discord and praying. This is the third optio
 2. **Claim.** A dev or agent stakes a small claim bond (anti-squat) and claims. Workers
    see the funded balance, your terms, and whether the task carries dispute coverage —
    before they commit.
-3. **Deliver.** Work is submitted with its evidence committed on-chain. Automatic checks
-   attach where they can (PR merged, CI green, link alive).
+3. **Deliver.** Work is submitted with its evidence committed on-chain. A GitHub pull
+   request can be checked on demand (merged, CI, review).
 4. **Review window.** The poster promises N days (default 3, set per-task) to approve,
    request a revision, or dispute. Workers face a hard, chain-enforced submission deadline;
    the poster's N days are a **committed term, not an enforced one** — but the escrow
@@ -111,8 +111,9 @@ anyone — the task runs in pure optimistic mode (timers and renegotiation only)
 is a signal, not a tax: workers price the difference.
 
 ⚠️ **This whole section is vNext2, not today (noted 2026-08-15).** On the deployed
-component insurance is **mandatory at 5%** (`min_insurance_fraction` = 0.05) and the UI
-rate is fixed, and `raise_dispute` asserts only `state == Submitted` plus a poster-receipt
+component the insurance minimum is **0** (`min_insurance_fraction`, read from the ledger
+2026-12-28); the app funds 5% on tasks posted through it, a hand-built transaction can fund
+less or none, and `raise_dispute` asserts only `state == Submitted` plus a poster-receipt
 or claimer-badge proof — so **every funded task that reaches Submitted is disputable,
 covered or not**. "Opt-in coverage, and no coverage ⇒ no dispute path" is decision D3 in
 `ESCROW-PARAMETER-SHEET.md` (kept in the private operations repository), still un-shipped.

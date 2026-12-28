@@ -46,7 +46,7 @@ export const RESOURCES = [
   { name: "How it works", url: "/guide#how-it-works", desc: "The marketplace flow, on the getting-started guide" },
   { name: "Auditor's guide", url: "/auditor-guide", desc: "State machine, trust claims, verification recipes" },
   { name: "Trust & verification", url: "/trust", desc: "Known issues first, then what you can check on-chain" },
-  { name: "Transparency", url: "/docs#transparency", desc: "Costs, on-chain verification, source plan" },
+  { name: "Transparency", url: "/docs#transparency", desc: "Costs, on-chain verification, source code" },
   // The single Radix DAO link. Operator ruling 2026-08-29: the DAO is external
   // and not the Guild's concern — one reference link, nothing else. If you are
   // adding a second DAO link, stop.

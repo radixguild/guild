@@ -167,7 +167,8 @@ and the owner-only `withdraw_forfeited_bonds`.
 4. **"The mirror can't lie for long."** App state is advanced only by verified on-chain
    events (single confirm path), and a keyless reconciler replays chain events on a cron.
    *Check:* `guild-app/src/lib/escrow-confirm.ts` — one writer, event-verified, idempotent
-   ledger (`UNIQUE(taskId, txType)`).
+   ledger (partial unique indexes: one row per task for fund, release, refund and dispute;
+   one per transaction, task, type, party and lane for settle and withdraw).
 
 ## 3. Economics (deployed → planned)
 
@@ -352,11 +353,10 @@ superseded escrow packages are not covered.
   `guild-app/src/lib/features.ts`. What the flag actually gates now: `raise_dispute` and
   `auto_resolve_dispute` are **PUBLIC on-chain regardless of this build**, reachable by a
   hand-built manifest with the flag off; the real product gap is that a worker can submit
-  garbage, raise a dispute, and bank a guaranteed 50% of the reward after the
-  `SplitEvenly` auto-resolve window for zero work, with no operable arbiter escape (the
-  arbiter manifest builder exists and is byte-correct but has no UI, no route, and no
-  runbook). That is a policy gap, not a fund-drain, and it is not mitigated by this flag
-  being off — it is merely not offered through our own UI.
+  garbage, raise a dispute, and take 50% of the reward if nobody rules inside the
+  `SplitEvenly` auto-resolve window, for zero work. The arbiter path is an operator script
+  (`guild-app/scripts/arbiter-harness.mjs`) with no web UI and no committed turnaround. That
+  is a policy gap, not a fund-drain.
 - **Stale comments in the live packages' source (F-010).** The v1 crate
   `escrow/scrypto/guild-marketplace-escrow/` is kept byte for byte as it is at its pinned
   `source_commit`, the published source of both live packages (§5, "Reproducible build"), so

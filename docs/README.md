@@ -56,7 +56,7 @@ each header.
 
 | Doc | Status | Verified |
 |---|---|---|
-| [`AUDITOR-GUIDE.md`](AUDITOR-GUIDE.md) | live | 2026-10-06 |
+| [`AUDITOR-GUIDE.md`](AUDITOR-GUIDE.md) | live | 2026-11-29 |
 | [`BADGE-SCHEMAS.md`](BADGE-SCHEMAS.md) | live | 2026-09-23 |
 | [`DEPLOY.md`](DEPLOY.md) | live | 2026-11-28 |
 | [`ENVIRONMENT.md`](ENVIRONMENT.md) | live | 2026-11-28 |
@@ -66,12 +66,12 @@ each header.
 | [`FEATURE-MAP.md`](FEATURE-MAP.md) | historical | 2026-10-08 |
 | [`FEE-BUSINESS-MODEL.md`](FEE-BUSINESS-MODEL.md) | live | 2026-10-06 |
 | [`GUILD-VISION-2026.md`](GUILD-VISION-2026.md) | live | 2026-10-11 |
-| [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | live | 2026-10-11 |
+| [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | live | 2026-11-29 |
 | [`PROJECT-COMPONENTS.md`](PROJECT-COMPONENTS.md) | live | 2026-10-11 |
 | [`SCRYPTO-AUTH-CONVENTION.md`](SCRYPTO-AUTH-CONVENTION.md) | live | 2026-10-06 |
 | [`TASK-TERMS-DESIGN.md`](TASK-TERMS-DESIGN.md) | live | 2026-10-11 |
 | [`THESIS.md`](THESIS.md) | proposal | 2026-10-06 |
-| [`TRUST-BACKING-PLAN.md`](TRUST-BACKING-PLAN.md) | live | 2026-10-02 |
+| [`TRUST-BACKING-PLAN.md`](TRUST-BACKING-PLAN.md) | live | 2026-11-29 |
 | [`agent-lifecycle.md`](agent-lifecycle.md) | historical | 2026-10-02 |
 | [`badges.md`](badges.md) | proposal | 2026-08-15 |
 

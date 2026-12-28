@@ -19,6 +19,10 @@
 
 # Scrypto Auth Convention
 
+> **Snapshot, not an index of this repository.** The table under "Where each pattern applies"
+> predates `guild-marketplace-escrow`, the live escrow, whose `claim_task` takes a Proof. See
+> [`ESCROW-METHOD-INVENTORY.md`](ESCROW-METHOD-INVENTORY.md) for the live auth model.
+
 Project-wide authorization convention for Guild's Scrypto blueprints. Every blueprint follows these three patterns. Deviations require an inline `// AUTH:` comment explaining why.
 
 ## Why this exists
@@ -185,7 +189,7 @@ enable_method_auth! {
 | `task-escrow-v3-canonical` | `resolve_dispute` (ported) | Bucket-burn (arbiter badge) | — |
 | `task-escrow-v3-canonical` | `get_status` / view methods | Caller-identity on Proof | — |
 | `guild-escrow` | (entire blueprint deprecated post-Wave 2) | — | — |
-| `radix-badge-manager` | `public_mint` | `VERIFY_PARENT` with relayer | F-001 |
+| `radix-badge-manager` | `public_mint` | PUBLIC (open mint; the `VERIFY_PARENT` relayer pattern is not applied) | F-001 |
 | `radix-badge-manager` | `mint_badge` (admin) | restrict_to: [admin, OWNER] | — |
 | `radix-badge-manager` | `revoke_badge` (admin) | restrict_to: [admin, OWNER] | — |
 | `radix-badge-manager` | `update_xp`, `update_tier` (admin) | restrict_to: [admin, OWNER] | — |

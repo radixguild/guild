@@ -26,7 +26,7 @@ export const BETA_CRITERIA: { id: 1 | 2 | 3 | 4; criterion: string; status: Beta
     id: 3,
     criterion: "At least five tasks claimed by people or agents the operator does not run, settled through the site, including one dispute",
     status: "not met",
-    detail: "None so far: every settlement to date is the operator's own.",
+    detail: "Partly started, as of 28 December 2026: four settled tasks were claimed by accounts the operator does not run (#101 to #104), none with a dispute.",
   },
   {
     id: 4,

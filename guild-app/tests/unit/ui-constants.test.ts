@@ -202,7 +202,7 @@ describe("RESOURCES", () => {
       { name: "How it works", url: "/guide#how-it-works", desc: "The marketplace flow, on the getting-started guide" },
       { name: "Auditor's guide", url: "/auditor-guide", desc: "State machine, trust claims, verification recipes" },
       { name: "Trust & verification", url: "/trust", desc: "Known issues first, then what you can check on-chain" },
-      { name: "Transparency", url: "/docs#transparency", desc: "Costs, on-chain verification, source plan" },
+      { name: "Transparency", url: "/docs#transparency", desc: "Costs, on-chain verification, source code" },
       { name: "Radix DAO", url: "https://github.com/RadixDAO/governance-framework", desc: "External — the Radix DAO's governance framework" },
       { name: "MVD Discussion", url: "https://radixtalk.com/t/design-our-minimum-viable-dao-mvd/2258", desc: "Minimum Viable DAO" },
     ]);

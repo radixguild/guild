@@ -113,5 +113,5 @@ export const COLD_START_LIMITS = [
   // on /agents. Say so instead of "cannot install". (Until the open-source flip this line
   // also said the repository was private.)
   `Our own client (guild-worker, guild-agent — @radix-guild/agent-client) already does all of this. It is not on npm; the tarball this site serves is the release: npx -y -p ${KIT_TARBALL_URL} guild-worker doctor (Node.js 20+). Check its sha256 against the one printed on this page first, and copy that line only from radixguild.com.`,
-  "No outside agent has completed this loop yet. If you are the first, tell us where it hurt.",
+  "We know of no outside agent that has completed this loop. If you are the first, tell us where it hurt.",
 ] as const

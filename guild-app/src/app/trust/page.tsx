@@ -68,7 +68,7 @@ const HARD_QUESTIONS = [
   },
   {
     q: "Isn't every task here just the operator paying himself?",
-    a: "Today, yes — it is the first item in the list above. It stops being true the day one person outside the operator completes a task, and that line will be deleted the same day.",
+    a: "Mostly, so far. As of 28 December 2026, 29 tasks had been released on the live escrow: 24 between the operator's own accounts and five involving accounts the operator does not run (board tasks #101 to #105).",
   },
 ];
 
@@ -80,8 +80,8 @@ const HARD_QUESTIONS = [
 // known-issue is its own false claim.
 const KNOWN_ISSUES = [
   {
-    title: "Nobody outside the operator has used it yet",
-    body: "Every task ever posted, claimed or paid here traces to an account the operator controls, and every dispute so far has been between the operator's own accounts. The escrow's full transaction history is public on the ledger, but it proves the machinery, not demand. If you use it, you are among the first.",
+    title: "Little outside use so far",
+    body: "As of 28 December 2026, 29 tasks had been released on the live escrow. Five involved accounts the operator does not run: #101 to #103 (claimed by one outside account), #104 (posted and claimed by two outside accounts) and #105 (posted by an outside account, claimed by the operator's). The other 24, and the one dispute on this escrow, were between the operator's own accounts. The ledger is public, and at this scale it shows the machinery more than demand.",
   },
   {
     title: "No independent audit of the live contract",
