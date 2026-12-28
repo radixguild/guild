@@ -93,7 +93,7 @@ Server-side names are read at request time unless the `Where read` column says o
 | `NEXT_PUBLIC_GIFT_BTC_ADDRESS` | build | `guild-app/src/lib/gift.ts:43` | optional | empty (the rail is off) | public |
 | `NEXT_PUBLIC_GIFT_STRIPE_URL` | build | `guild-app/src/lib/gift.ts:44` | optional | empty (the rail is off) | public |
 | `NEXT_PUBLIC_GIFT_PAYPAL_URL` | build | `guild-app/src/lib/gift.ts:45` | optional | empty (the rail is off) | public |
-| `NEXT_DIST_DIR` | build | `guild-app/next.config.ts:174,177` | optional | `.next` | public |
+| `NEXT_DIST_DIR` | build | `guild-app/next.config.ts:165,177` | optional | `.next` | public |
 | `GUILD_E2E_BUILD` | build, test only | `guild-app/next.config.ts:146`, `guild-app/src/lib/rola.ts:167` | leave unset for any real build (`next.config.ts:127-144`) | empty | public |
 | `GUILD_E2E_AUTH_BYPASS` | test only | `guild-app/src/lib/rola.ts:167` | leave unset outside the e2e harness (`rola.ts:167` needs both this and `GUILD_E2E_BUILD` to be `1`) | unset | public |
 | `PLAYWRIGHT_E2E` | test only | `guild-app/next.config.ts:194` | optional | unset | public |
